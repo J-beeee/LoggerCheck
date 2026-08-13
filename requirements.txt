@@ -1,0 +1,9 @@
+customtkinter
+pandas
+openpyxl
+xlrd
+matplotlib
+reportlab
+Pillow
+CTkTable
+CTkToolTip
