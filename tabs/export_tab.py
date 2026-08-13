@@ -168,6 +168,5 @@ def get_resource_path(relative_path):
     if hasattr(sys, '_MEIPASS'):
         base_path = sys._MEIPASS
     else:
-        # Im normalen Python-Lauf: von functions/ eine Ebene hoch zum Projekt-Root
         base_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
     return os.path.join(base_path, relative_path)
