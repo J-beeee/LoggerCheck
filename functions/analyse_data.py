@@ -36,6 +36,10 @@ class AnalyseData:
                     self.split_logger_data[new_name_2] = self.logger_data[sheet_name].iloc[
                         row + 50:]
                     self.logger_data[new_name_1] = self.logger_data[sheet_name].iloc[0:max(0, row - 50):]
+                    self.dataimport.logger_device_info[new_name_1] = self.dataimport.logger_device_info[sheet_name]
+                    self.dataimport.logger_device_info[new_name_2] = self.dataimport.logger_device_info[sheet_name]
+                    self.dataimport.logger_data_raw[new_name_1] = self.dataimport.logger_data_raw[sheet_name]
+                    self.dataimport.logger_data_raw[new_name_2] = self.dataimport.logger_data_raw[sheet_name]
                     output_area.insert(
                         "end",
                         f"✂️  Sheet {sheet_name}: Aufgeteilt in '{new_name_1}' und '{new_name_2}' "
@@ -221,8 +225,8 @@ class AnalyseData:
 
     def creating_pdf_dict(self, diff, name_logger, measure_points):
         ref_item = next(key for key, loggers in self.match.items() if name_logger in loggers)
-        start = self.dataimport.logger_data_raw[name_logger].iloc[1, 0]
-        end = self.dataimport.logger_data_raw[name_logger].iloc[2, 0]
+        start = self.dataimport.logger_data[name_logger].iloc[0, 0]
+        end = self.dataimport.logger_data[name_logger].iloc[-1, 0]
         sum_squared_errors = sum(d ** 2 for d in diff)
         n = len(diff)
         mean_deviation = (sum_squared_errors / (n - 1)) ** 0.5
